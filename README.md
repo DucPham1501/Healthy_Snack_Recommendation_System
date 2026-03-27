@@ -1,19 +1,26 @@
 
 # Healthy Snack Recommendation App
-Healthy Snack Recommendation App – A web-based application that helps users make healthier snack choices. Users can enter the snack’s barcode or search for it by name, then receive clear nutritional information along with healthier alternatives. Using simple machine learning logic, the app tailors recommendations to promote balanced eating habits and overall well-being.
+**Healthy Snack Recommendation System** is a [Streamlit](https://streamlit.io/) application that lets users look up snacks by name or barcode, view detailed nutritional information, and receive personalized healthier alternatives based on their dietary goals.
+
+The system uses a **hybrid recommendation engine**:
+- **Rule-based** (similarity search): when the user hasn't provided enough feedback yet, the app recommends the most nutritionally similar product that meets the health goal.
+- **ML-based** (kNN classifier): once sufficient likes/dislikes are collected (≥ 5 interactions), the app trains a k-Nearest Neighbors model on user feedback to deliver personalized suggestions.
+
+Product descriptions are encoded using a **multilingual sentence-transformer model** (`distiluse-base-multilingual-cased-v1`) to measure semantic similarity between snacks.
 
 ## Core Features
 
-- Search or scan snacks by name or barcode
-- Choose your preference: 
-  - High protein
-  - Low sugar
-  - Low saturated fats
-  - Low calories
-  - Low carbs
-- View nutritional information of the selected snack
-- Swipe-style interface (like/dislike) to explore healthier alternatives
-- Recommender system using k-Nearest Neighbors (kNN) based on user interaction
+- **Search snacks** by product name or barcode
+- **Choose a health goal:**
+  - Low Sugar
+  - Low Calories
+  - Low Saturated Fat
+  - High Protein
+  - Low Carbs
+- **Visual nutritional breakdown** — metric cards + pastel bar chart per product
+- **Like / Dislike feedback** to train the personalized recommendation model
+- **Adaptive recommender** — switches automatically from rule-based to ML-based once enough feedback is collected
+- **Per-session user profiles** saved as JSON files in the `users/` folder
 
 ---
 
@@ -76,8 +83,6 @@ The dataset contains two main groups of attributes for each snack item:
 ---
 
 
-
-
 ## How to Run the App
 
 Make sure the cleaned CSV file is inside the `database` folder and formatted correctly.
@@ -88,6 +93,20 @@ Start the Streamlit application by running:
    streamlit run app.py
 ```
 The app will launch in your default web browser.
+
+---
+
+## Tech Stack
+
+| Library | Purpose |
+|---|---|
+| [Streamlit](https://streamlit.io/) | Web UI framework |
+| [sentence-transformers](https://www.sbert.net/) | Multilingual product embeddings for similarity |
+| [scikit-learn](https://scikit-learn.org/) | kNN classifier + StandardScaler pipeline |
+| [pandas](https://pandas.pydata.org/) | Data loading and processing |
+| [openpyxl](https://openpyxl.readthedocs.io/) | Excel file reading |
+| [matplotlib](https://matplotlib.org/) | Nutritional bar charts |
+| Python 3.10+ | Core language |
 
 ---
 
