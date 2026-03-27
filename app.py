@@ -29,17 +29,14 @@ from ui_utils import UIUtils
 
 
 
-# ============================
 # User Profile Initialization
-# ============================
 # If there is no user profile in the session state, create and initialize it
 if "user_profile" not in st.session_state:
     st.session_state.user_profile = UserProfile()
 user_profile = st.session_state.user_profile
 
-# ============================
+
 # Recommender Initialization
-# ============================
 # Initialize the product recommender and load the product database
 if "recommender" not in st.session_state:
     st.session_state.recommender = ProductRecommender()
@@ -49,18 +46,14 @@ recommender = st.session_state.recommender
 df = st.session_state.df
 display = NutritionDisplay(st.session_state.nutrition_df)
 
-# ============================
 # Session State Initialization
-# ============================
 # Initialize session state variables if they don't exist
 st.session_state.setdefault("user_likes", []) 
 st.session_state.setdefault("user_dislikes", [])  
 st.session_state.setdefault("recommended_product", None)  
 st.session_state.setdefault("recommender_ready", False)  
 
-# ============================
-# 🎨 User Interface
-# ============================
+🎨 User Interface
 
 # Product Selection: search by name or barcode
 with st.container(): 
@@ -117,18 +110,18 @@ with st.container():
 
         # Display result or error
         if result:
-            st.success(f"✅ A healthier alternative to **{main_product}** is: **{result}** 🎯")  
+            st.success(f"A healthier alternative to **{main_product}** is: **{result}** ")  
             st.session_state.recommended_product = result  
             st.session_state.recommender_ready = True  
             display.nutrition_info(result, "Recommended product")  
         else:
-            st.error("❌ No suitable alternative found.")  
+            st.error(" No suitable alternative found.")  
             st.session_state.recommended_product = None
             st.session_state.recommender_ready = False
 
 # Like / Dislike Feedback
 if st.session_state.recommender_ready and st.session_state.recommended_product:
-    st.markdown("### 🗳️ Do You Like the Recommended Product?")  
+    st.markdown("### Do You Like the Recommended Product?")  
     col1, col2 = st.columns(2) 
 
     with col1:
