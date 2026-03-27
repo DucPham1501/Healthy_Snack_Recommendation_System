@@ -2,9 +2,7 @@ import pandas as pd
 from sentence_transformers import SentenceTransformer, util
 from configs import VALUE_COL_MAPPING, COL_NAME_MAPPING
 
-# =========================
-# 📦 Class: DataLoader
-# =========================
+
 class DataLoader:
     """
     This class handles the process of loading the product database from an Excel file,
@@ -69,9 +67,6 @@ class DataLoader:
         return df.dropna(subset=['Produkt'])
 
 
-# =========================
-# 🧠 Class: FeatureBuilder
-# =========================
 class FeatureBuilder:
     """
     This class is responsible for:
