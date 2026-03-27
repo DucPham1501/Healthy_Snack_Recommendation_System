@@ -7,10 +7,6 @@ from model_utils import DataLoader, FeatureBuilder
 from configs import (EMBEDDING_MODEL, MIN_TRAINING_EXAMPLE, N_NEIGHBORS,
                      PRODUCT_DATABASE_FILE, PRODUCT_DATABASE_SHEET_NAME, DESCRIPTION_COL)
 
-
-# =========================
-# 🎯 Class: ProductRecommender
-# =========================
 class ProductRecommender:
     """
     This class handles the core logic of recommending healthier snack alternatives to users.
